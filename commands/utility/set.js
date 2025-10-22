@@ -1,10 +1,10 @@
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
-const { successEmbed, errorEmbed } = require('../../utils/embedBuilder');
-const config = require('../../config.json');
-const fs = require('fs-extra');
-const path = require('path');
+import { SlashCommandBuilder, PermissionFlagsBits } from 'discord.js';
+import { successEmbed, errorEmbed } from '../../utils/embedBuilder.js';
+import config from '../../config.json' assert { type: 'json' };
+import fs from 'fs-extra';
+import path from 'path';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('set')
     .setDescription('Postavi kanale za sisteme')

@@ -1,7 +1,10 @@
-const { EmbedBuilder } = require('discord.js');
-const config = require('../config.json');
+import { EmbedBuilder } from 'discord.js';
+import fs from 'fs-extra';
 
-function createEmbed(type = 'default', data = {}) {
+const configData = await fs.readFile('./config.json', 'utf-8');
+const config = JSON.parse(configData);
+
+export function createEmbed(type = 'default', data = {}) {
   const embed = new EmbedBuilder()
     .setColor(config.colors[type] || config.colors.default)
     .setTimestamp();
@@ -25,7 +28,7 @@ function createEmbed(type = 'default', data = {}) {
   return embed;
 }
 
-function successEmbed(description, user = null) {
+export function successEmbed(description, user = null) {
   return createEmbed('success', {
     title: '✅ Uspešno',
     description,
@@ -33,7 +36,7 @@ function successEmbed(description, user = null) {
   });
 }
 
-function errorEmbed(description, user = null) {
+export function errorEmbed(description, user = null) {
   return createEmbed('error', {
     title: '❌ Greška',
     description,
@@ -41,7 +44,7 @@ function errorEmbed(description, user = null) {
   });
 }
 
-function warningEmbed(description, user = null) {
+export function warningEmbed(description, user = null) {
   return createEmbed('warning', {
     title: '⚠️ Upozorenje',
     description,
@@ -49,18 +52,10 @@ function warningEmbed(description, user = null) {
   });
 }
 
-function infoEmbed(description, user = null) {
+export function infoEmbed(description, user = null) {
   return createEmbed('info', {
     title: 'ℹ️ Informacija',
     description,
     user
   });
 }
-
-module.exports = {
-  createEmbed,
-  successEmbed,
-  errorEmbed,
-  warningEmbed,
-  infoEmbed
-};

@@ -1,6 +1,6 @@
-const { checkAdrenalinStatus } = require('../systems/adrenalinSupport');
+import { checkAdrenalinStatus } from '../systems/adrenalinSupport.js';
 
-module.exports = {
+export default {
   name: 'presenceUpdate',
   async execute(oldPresence, newPresence, client) {
     await checkAdrenalinStatus(oldPresence, newPresence, client);

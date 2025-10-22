@@ -1,4 +1,4 @@
-const gifs = {
+export const gifs = {
   hug: [
     'https://media.tenor.com/UWanchTck8YAAAAC/hug.gif',
     'https://media.tenor.com/G7-OJ5bOCEMAAAAC/anime-hug.gif',
@@ -39,12 +39,7 @@ const gifs = {
   ]
 };
 
-function getRandomGif(category) {
+export function getRandomGif(category) {
   const categoryGifs = gifs[category] || gifs.hug;
   return categoryGifs[Math.floor(Math.random() * categoryGifs.length)];
 }
-
-module.exports = {
-  gifs,
-  getRandomGif
-};

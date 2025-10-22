@@ -1,7 +1,7 @@
-const { ActivityType } = require('discord.js');
-const { logger } = require('../utils/logger');
+import { ActivityType } from 'discord.js';
+import { logger } from '../utils/logger.js';
 
-module.exports = {
+export default {
   name: 'ready',
   once: true,
   async execute(client) {

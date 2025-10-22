@@ -1,8 +1,8 @@
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
-const { createEmbed, successEmbed, errorEmbed } = require('../../utils/embedBuilder');
-const { isWhitelisted } = require('../../utils/whitelist');
+import { SlashCommandBuilder, PermissionFlagsBits } from 'discord.js';
+import { createEmbed, successEmbed, errorEmbed } from '../../utils/embedBuilder.js';
+import { isWhitelisted } from '../../utils/whitelist.js';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('purge')
     .setDescription('Obriši određeni broj poruka')

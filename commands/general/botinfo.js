@@ -1,8 +1,8 @@
-const { SlashCommandBuilder, version } = require('discord.js');
-const { createEmbed } = require('../../utils/embedBuilder');
-const os = require('os');
+import { SlashCommandBuilder, version } from 'discord.js';
+import { createEmbed } from '../../utils/embedBuilder.js';
+import os from 'os';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('botinfo')
     .setDescription('Prikazuje informacije o botu'),

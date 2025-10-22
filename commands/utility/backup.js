@@ -1,10 +1,10 @@
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
-const { createEmbed, successEmbed, errorEmbed } = require('../../utils/embedBuilder');
-const { isWhitelisted } = require('../../utils/whitelist');
-const fs = require('fs-extra');
-const path = require('path');
+import { SlashCommandBuilder, PermissionFlagsBits } from 'discord.js';
+import { createEmbed, successEmbed, errorEmbed } from '../../utils/embedBuilder.js';
+import { isWhitelisted } from '../../utils/whitelist.js';
+import fs from 'fs-extra';
+import path from 'path';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('backup')
     .setDescription('Upravljanje sigurnosnim kopijama servera')

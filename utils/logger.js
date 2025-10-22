@@ -21,7 +21,7 @@ function getTimestamp() {
   });
 }
 
-const logger = {
+export const logger = {
   info: (...args) => {
     console.log(
       `${colors.cyan}[INFO]${colors.reset}`,
@@ -62,5 +62,3 @@ const logger = {
     );
   }
 };
-
-module.exports = { logger };

@@ -1,5 +1,5 @@
-const { SlashCommandBuilder } = require('discord.js');
-const { createEmbed } = require('../../utils/embedBuilder');
+import { SlashCommandBuilder } from 'discord.js';
+import { createEmbed } from '../../utils/embedBuilder.js';
 
 const choices = ['kamen', 'papir', 'makaze'];
 const emojis = {
@@ -8,7 +8,7 @@ const emojis = {
   'makaze': '✂️'
 };
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('rps')
     .setDescription('Igraj kamen, papir, makaze sa botom')

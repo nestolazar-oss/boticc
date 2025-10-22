@@ -1,14 +1,14 @@
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
-const { createEmbed, successEmbed, errorEmbed } = require('../../utils/embedBuilder');
-const { 
+import { SlashCommandBuilder, PermissionFlagsBits } from 'discord.js';
+import { createEmbed, successEmbed, errorEmbed } from '../../utils/embedBuilder.js';
+import { 
   getWhitelist, 
   addUserToWhitelist, 
   removeUserFromWhitelist,
   addRoleToWhitelist,
   removeRoleFromWhitelist 
-} = require('../../utils/whitelist');
+} from '../../utils/whitelist.js';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('whitelist')
     .setDescription('Upravljanje whitelist sistemom')

@@ -1,7 +1,10 @@
-const { logger } = require('../utils/logger');
-const config = require('../config.json');
+import { logger } from '../utils/logger.js';
+import fs from 'fs-extra';
 
-module.exports = {
+const configData = await fs.readFile('./config.json', 'utf-8');
+const config = JSON.parse(configData);
+
+export default {
   name: 'messageCreate',
   async execute(message, client) {
     if (message.author.bot) return;

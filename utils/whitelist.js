@@ -1,9 +1,13 @@
-const fs = require('fs-extra');
-const path = require('path');
+import fs from 'fs-extra';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const whitelistPath = path.join(__dirname, '../data/whitelist.json');
 
-function getWhitelist() {
+export function getWhitelist() {
   try {
     return fs.readJsonSync(whitelistPath);
   } catch (error) {
@@ -15,7 +19,7 @@ function saveWhitelist(data) {
   fs.writeJsonSync(whitelistPath, data, { spaces: 2 });
 }
 
-function isWhitelisted(member) {
+export function isWhitelisted(member) {
   const whitelist = getWhitelist();
   
   if (whitelist.users && whitelist.users.includes(member.id)) {
@@ -33,7 +37,7 @@ function isWhitelisted(member) {
   return false;
 }
 
-function addUserToWhitelist(userId) {
+export function addUserToWhitelist(userId) {
   const whitelist = getWhitelist();
   if (!whitelist.users) whitelist.users = [];
   
@@ -45,7 +49,7 @@ function addUserToWhitelist(userId) {
   return false;
 }
 
-function removeUserFromWhitelist(userId) {
+export function removeUserFromWhitelist(userId) {
   const whitelist = getWhitelist();
   if (!whitelist.users) return false;
   
@@ -58,7 +62,7 @@ function removeUserFromWhitelist(userId) {
   return false;
 }
 
-function addRoleToWhitelist(roleId) {
+export function addRoleToWhitelist(roleId) {
   const whitelist = getWhitelist();
   if (!whitelist.roles) whitelist.roles = [];
   
@@ -70,7 +74,7 @@ function addRoleToWhitelist(roleId) {
   return false;
 }
 
-function removeRoleFromWhitelist(roleId) {
+export function removeRoleFromWhitelist(roleId) {
   const whitelist = getWhitelist();
   if (!whitelist.roles) return false;
   
@@ -82,12 +86,3 @@ function removeRoleFromWhitelist(roleId) {
   }
   return false;
 }
-
-module.exports = {
-  getWhitelist,
-  isWhitelisted,
-  addUserToWhitelist,
-  removeUserFromWhitelist,
-  addRoleToWhitelist,
-  removeRoleFromWhitelist
-};

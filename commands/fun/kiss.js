@@ -1,8 +1,8 @@
-const { SlashCommandBuilder } = require('discord.js');
-const { createEmbed } = require('../../utils/embedBuilder');
-const { getRandomGif } = require('../../utils/gifs');
+import { SlashCommandBuilder } from 'discord.js';
+import { createEmbed } from '../../utils/embedBuilder.js';
+import { getRandomGif } from '../../utils/gifs.js';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('kiss')
     .setDescription('Poljubi nekog')

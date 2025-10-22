@@ -1,7 +1,11 @@
-const fs = require('fs-extra');
-const path = require('path');
+import fs from 'fs-extra';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-class DataManager {
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export default class DataManager {
   constructor(fileName) {
     this.filePath = path.join(__dirname, '../data', fileName);
     this.cache = null;
@@ -67,5 +71,3 @@ class DataManager {
     this.save();
   }
 }
-
-module.exports = DataManager;

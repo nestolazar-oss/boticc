@@ -1,10 +1,13 @@
-const { createEmbed } = require('../utils/embedBuilder');
-const { logger } = require('../utils/logger');
-const config = require('../config.json');
+import { createEmbed } from '../utils/embedBuilder.js';
+import { logger } from '../utils/logger.js';
+import fs from 'fs-extra';
+
+const configData = await fs.readFile('./config.json', 'utf-8');
+const config = JSON.parse(configData);
 
 const usersWithStatus = new Set();
 
-async function checkAdrenalinStatus(oldPresence, newPresence, client) {
+export async function checkAdrenalinStatus(oldPresence, newPresence, client) {
   try {
     if (!newPresence || !newPresence.member) return;
 
@@ -65,7 +68,4 @@ async function checkAdrenalinStatus(oldPresence, newPresence, client) {
   }
 }
 
-module.exports = {
-  checkAdrenalinStatus,
-  usersWithStatus
-};
+export { usersWithStatus };

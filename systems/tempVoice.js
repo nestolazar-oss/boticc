@@ -1,8 +1,11 @@
-const { ChannelType, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
-const { createEmbed } = require('../utils/embedBuilder');
-const { logger } = require('../utils/logger');
-const DataManager = require('../utils/dataManager');
-const config = require('../config.json');
+import { ChannelType, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
+import { createEmbed } from '../utils/embedBuilder.js';
+import { logger } from '../utils/logger.js';
+import DataManager from '../utils/dataManager.js';
+import fs from 'fs-extra';
+
+const configData = await fs.readFile('./config.json', 'utf-8');
+const config = JSON.parse(configData);
 
 const tempChannelsData = new DataManager('tempchannels.json');
 tempChannelsData.load();
@@ -69,7 +72,7 @@ function createControlPanel() {
   return [row1, row2];
 }
 
-async function handleVoiceStateUpdate(oldState, newState, client) {
+export async function handleVoiceStateUpdate(oldState, newState, client) {
   try {
     const tempVoiceId = config.channels.tempVoiceId;
     if (!tempVoiceId) return;
@@ -132,7 +135,7 @@ async function handleVoiceStateUpdate(oldState, newState, client) {
   }
 }
 
-async function handleTempVoiceButton(interaction) {
+export async function handleTempVoiceButton(interaction) {
   try {
     const channelData = tempChannelsData.get(interaction.channelId);
     if (!channelData) {
@@ -212,8 +215,4 @@ async function handleTempVoiceButton(interaction) {
   }
 }
 
-module.exports = {
-  handleVoiceStateUpdate,
-  handleTempVoiceButton,
-  tempChannelsData
-};
+export { tempChannelsData };

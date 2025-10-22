@@ -1,7 +1,7 @@
-const { SlashCommandBuilder, ChannelType } = require('discord.js');
-const { createEmbed } = require('../../utils/embedBuilder');
+import { SlashCommandBuilder, ChannelType } from 'discord.js';
+import { createEmbed } from '../../utils/embedBuilder.js';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('serverinfo')
     .setDescription('Prikazuje informacije o serveru'),

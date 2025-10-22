@@ -1,7 +1,7 @@
-const { SlashCommandBuilder } = require('discord.js');
-const { createEmbed } = require('../../utils/embedBuilder');
+import { SlashCommandBuilder } from 'discord.js';
+import { createEmbed } from '../../utils/embedBuilder.js';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('avatar')
     .setDescription('Prikazuje avatar korisnika')

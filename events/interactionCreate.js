@@ -1,7 +1,7 @@
-const { logger } = require('../utils/logger');
-const { handleTempVoiceButton } = require('../systems/tempVoice');
+import { logger } from '../utils/logger.js';
+import { handleTempVoiceButton } from '../systems/tempVoice.js';
 
-module.exports = {
+export default {
   name: 'interactionCreate',
   async execute(interaction, client) {
     if (interaction.isChatInputCommand()) {

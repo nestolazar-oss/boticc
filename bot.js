@@ -1,8 +1,20 @@
-const { Client, GatewayIntentBits, Collection, Partials, REST, Routes } = require('discord.js');
-const fs = require('fs-extra');
-const path = require('path');
-const config = require('./config.json');
-const { logger } = require('./utils/logger');
+import { Client, GatewayIntentBits, Collection, Partials, REST, Routes } from 'discord.js';
+import fs from 'fs-extra';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { logger } from './utils/logger.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+let config;
+try {
+  const configData = await fs.readFile('./config.json', 'utf-8');
+  config = JSON.parse(configData);
+} catch (error) {
+  logger.error('Greška pri čitanju config.json:', error);
+  process.exit(1);
+}
 
 const client = new Client({
   intents: [
@@ -40,10 +52,13 @@ async function loadCommands() {
     const commandFiles = fs.readdirSync(categoryPath).filter(file => file.endsWith('.js'));
     
     for (const file of commandFiles) {
-      const command = require(path.join(categoryPath, file));
-      client.commands.set(command.data.name, command);
-      commands.push(command.data.toJSON());
-      logger.info(`Učitana komanda: ${command.data.name} (${category})`);
+      const filePath = path.join(categoryPath, file);
+      const fileUrl = `file://${filePath}`;
+      const command = await import(fileUrl);
+      const cmd = command.default || command;
+      client.commands.set(cmd.data.name, cmd);
+      commands.push(cmd.data.toJSON());
+      logger.info(`Učitana komanda: ${cmd.data.name} (${category})`);
     }
   }
 
@@ -57,13 +72,17 @@ async function loadEvents() {
   const eventFiles = fs.readdirSync(eventsPath).filter(file => file.endsWith('.js'));
 
   for (const file of eventFiles) {
-    const event = require(path.join(eventsPath, file));
-    if (event.once) {
-      client.once(event.name, (...args) => event.execute(...args, client));
+    const filePath = path.join(eventsPath, file);
+    const fileUrl = `file://${filePath}`;
+    const event = await import(fileUrl);
+    const evt = event.default || event;
+    
+    if (evt.once) {
+      client.once(evt.name, (...args) => evt.execute(...args, client));
     } else {
-      client.on(event.name, (...args) => event.execute(...args, client));
+      client.on(evt.name, (...args) => evt.execute(...args, client));
     }
-    logger.info(`Učitan event: ${event.name}`);
+    logger.info(`Učitan event: ${evt.name}`);
   }
 }
 

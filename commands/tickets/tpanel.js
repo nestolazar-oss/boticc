@@ -1,8 +1,8 @@
-const { SlashCommandBuilder, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
-const { createEmbed, errorEmbed } = require('../../utils/embedBuilder');
-const { isWhitelisted } = require('../../utils/whitelist');
+import { SlashCommandBuilder, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
+import { createEmbed, errorEmbed } from '../../utils/embedBuilder.js';
+import { isWhitelisted } from '../../utils/whitelist.js';
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('tpanel')
     .setDescription('Kreira ticket panel')

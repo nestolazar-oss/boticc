@@ -1,6 +1,6 @@
-const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder } = require('discord.js');
-const { createEmbed } = require('../../utils/embedBuilder');
-const config = require('../../config.json');
+import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder } from 'discord.js';
+import { createEmbed } from '../../utils/embedBuilder.js';
+import config from '../../config.json' assert { type: 'json' };
 
 const categories = {
   utility: {
@@ -97,7 +97,7 @@ const categories = {
   }
 };
 
-module.exports = {
+export default {
   data: new SlashCommandBuilder()
     .setName('help')
     .setDescription('Prikazuje listu komandi'),
