@@ -1,0 +1,95 @@
+Dodatno dopunjeni i kompletni feature set za tvoj feature-rich Discord bot:
+
+Modularna struktura komandnih fajlova i event handlera za lako održavanje i proširenje.
+
+Podrška za oba tipa komandovanja:
+
+Prefix komande sa prefixom .
+
+Slash komande sa svim subkomandama i parametrima
+
+Embed poruke za sve komande sa default bojom #2596be i doslednim dizajnom (author, footer, thumbnail gde je primenjivo).
+
+Adrenalin Services - Support:
+
+Automatsko dodeljivanje i skidanje support role kada korisnik doda ili ukloni /adrenalin u svom bot statusu
+
+Slanje lepe embed notifikacije u definisani kanal, sa tagovanjem korisnika i role
+
+TempVoice sistem:
+
+Postavljanje jednog kanala kao “tempvoice entry” komandom /set tempvoice ili .set tempvoice
+
+Automatsko kreiranje privremenih voice kanala kada korisnik uđe u taj kanal, sa imenom username’s voice
+
+Brisanje kanala kada svi korisnici odu iz njega
+
+Interaktivna kontrolna tabla (embed + dugmad) sa opcijama:
+
+🔒 Lock (zaključaj kanal)
+
+🔓 Unlock (otključaj kanal)
+
+🙈 Hide (sakrij kanal)
+
+👁️ Reveal (prikaži kanal)
+
+👑 Take Ownership (preuzmi vlasništvo)
+
+✏ Rename (preimenuj kanal)
+
+🎚️ Limit (postavi limit korisnika)
+
+✅ Accept (dozvoli korisnika)
+
+❌ Reject (ukloni dozvolu korisniku)
+
+🗑 Delete (obriši kanal)
+
+Komande sa slučajnim gifovima/slikama gde je smisleno:
+
+Hug, Kiss, Ship, Marriage, itd. šalju embed sa opisom i random gifom iz ugrađene liste
+
+Backup sistem koji omogućava pravljenje, listanje, učitavanje i brisanje sigurnosnih kopija servera
+
+AutoReact sistem za upravljanje automatskim reakcijama na poruke
+
+BotActivity sistem za dinamičko upravljanje statusom bota sa placeholderima
+
+Starboard sistem sa svim podešavanjima (kanal, threshold, emoji, ignorisanje botova, selfstar, status)
+
+Steal komande za preuzimanje emoji i stickera sa drugih servera ili poruka
+
+Voice statistika i leaderboard za praćenje vremena provedenog u glasovnim kanalima i top liste
+
+Detaljne moderacijske komande sa whitelist zaštitom, uključujući masovni ban/kick, temp ban/role, timeout, warn itd.
+
+Tickets sistem sa kompletnim setom komandi za upravljanje ticketima, blacklistama, prioritetima i statistikom
+
+Security sistem sa podešavanjima za anti-raid zaštitu:
+
+Anti-mass ban/kick
+
+Anti-channel i anti-role spam
+
+Anti-alt naloge sa podešavanjima akcija (kick, ban, timeout, none)
+
+Anti-bot dodavanja i perm eskalacije
+
+Whitelist sistem koji kontroliše pristup moderator i owner komandama, sa podrškom za whitelist korisnike i uloge, i perzistentno skladištenje u JSON/databazi
+
+Help komanda:
+
+Interaktivni meni za pregled kategorija i komandi u embedovima
+
+Detaljan opis svake komande
+
+Brzi pregled za korisnike sa osnovnim informacijama
+
+Perzistentno skladištenje podataka (JSON ili baza) za whitelist, backup, stats, reminder, marriage, tickets, itd.
+
+Konzistentno logovanje i error handling sa embed odgovorima u slučaju grešaka ili ograničenja
+
+Prilagođene poruke za sve ključne akcije (primer: na poljubac šalje embed sa gifom i tekstom, na dodeljivanje role šalje embed notifikaciju itd.)
+
+Mogućnost dodatnog proširenja bez većih modifikacija postojeće arhitekture

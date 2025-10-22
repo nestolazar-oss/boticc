@@ -1,0 +1,352 @@
+Create a full Discord bot in Node.js using discord.js v14+ that supports both slash commands and prefix commands (prefix: ".") with the following detailed requirements:
+
+1. Project structure
+
+Modular structure:
+
+commands/ with subfolders for categories (utility/, general/, fun/, moderation/, tickets/, security/, owner/).
+
+events/ for Discord event handlers.
+
+systems/ for core systems like adrenalinSupport, tempVoice, whitelist, autoreact, backup etc.
+
+utils/ for helper functions (e.g., embed creation, whitelist checks).
+
+Config file config.json containing:
+
+Discord token
+
+Prefix (".")
+
+Embed colors (default #2596be)
+
+IDs for Supporter role, Adrenalin support channel, TempVoice channel etc.
+
+2. Commands and categories
+
+Implement ALL commands listed below. Each command (and subcommand) should:
+
+Work as both slash and prefix commands.
+
+Respond with well-designed embeds using the default color #2596be (or relevant color if needed).
+
+Use random gifs/images on commands where applicable (e.g., hug, kiss).
+
+Be fully commented and modular (easy to extend).
+
+Be rate-limited and guarded by whitelist where appropriate (especially moderation and owner commands).
+
+Utility commands
+
+autoreact
+
+add, remove, list
+
+backup
+
+create, delete, load, list, info
+
+botactivity
+
+add, remove, list, placeholders
+
+channelstats
+
+add, remove
+
+starboard
+
+enable, disable, setchannel, threshold, emoji, ignorebots, selfstar, status
+
+steal
+
+emoji, sticker
+
+timediff
+
+voice
+
+time, top
+
+General commands
+
+avatar
+
+banner
+
+botinfo
+
+giveaway
+
+create, reroll, end
+
+help (interactive with categories and submenus)
+
+informacije
+
+invites
+
+user, add, remove, reset, reset-all
+
+leaderboard
+
+balance, levels, messages, invites, voice
+
+messages
+
+profile
+
+rank
+
+reminder
+
+create, list
+
+resetstats
+
+voice, messages, invites
+
+serverinfo
+
+snipe
+
+message, edited, clear
+
+stats
+
+suggestion
+
+create, accept, deny
+
+inviter
+
+avatarbanner
+
+Fun commands
+
+2048
+
+connectfour
+
+hangman
+
+hug
+
+kiss
+
+marriage
+
+propose, accept, decline, cancelproposal, list, proposals, divorce, buyslot
+
+rps
+
+ship
+
+tictactoe
+
+wordle
+
+Moderation commands (require whitelist)
+
+ban
+
+nuke
+
+clearhistory
+
+cleartimeout
+
+history
+
+kick
+
+poll
+
+purge
+
+removerole
+
+role
+
+slowmode
+
+tempban
+
+temprole
+
+temprolelist
+
+timeout
+
+unban
+
+warn
+
+warnlist
+
+Tickets commands
+
+whitelist
+
+list
+
+add user <@user|id>
+
+remove user <@user|id>
+
+add role <@role|id>
+
+remove role <@role|id>
+
+config
+
+setthreshold
+
+window, ban_kick, channel, role, alt_age, alt_action, bot_action
+
+snapshotassets
+
+tadd
+
+talert
+
+tblacklistadd
+
+tblacklistremove
+
+tblacklistview
+
+tclose
+
+tpanel
+
+tpriority
+
+tremove
+
+trename
+
+tstats
+
+ttransfer
+
+Security config toggles (in config/settings commands)
+
+Prefix configuration
+
+Window (sec) for detection
+
+Mass Ban/Kick thresholds
+
+Channel and Role thresholds
+
+Punish actions: strip, timeout duration, alt actions, bot actions
+
+Toggles for various anti-raid features (mass ban, mass kick, anti-alt, bot add, etc.)
+
+3. Special systems
+Adrenalin Services - Support system
+
+When a user sets their bot status to include /adrenalin anywhere, the bot:
+
+Automatically gives them the configured Supporter role.
+
+Sends a beautiful embed message in the configured support channel:
+
+Embed color: #2596be
+
+Content: :euforija_srce: | @username je postavio/la naš status i dobio/la @Supporter rolu!
+
+When the user removes /adrenalin from their status:
+
+Bot removes the Supporter role.
+
+Sends embed: @username je sklonio/la naš status i izgubio/la @Supporter rolu.
+
+TempVoice system
+
+Use command /set tempvoice or .set tempvoice to set the "main tempvoice channel".
+
+When a user joins the tempvoice channel:
+
+Bot automatically creates a new voice channel named ${username}'s voice.
+
+Moves user to this new channel.
+
+Sends an embed message in that channel with buttons for:
+
+:euforija_lock: (Lock)
+
+:euforija_unlock: (Unlock)
+
+:euforija_hide: (Hide)
+
+:euforija_reveal: (Reveal)
+
+:euforija_owner: (Take Ownership)
+
+:euforija_rename: (Rename)
+
+:euforija_limit: (Set user limit)
+
+:euforija_accept: (Allow user)
+
+:euforija_reject: (Reject user)
+
+:euforija_delete: (Delete channel)
+
+When the user or all users leave the temp voice channel, bot deletes the channel automatically.
+
+4. Embeds and visuals
+
+All commands respond with well-structured embed messages.
+
+Commands that naturally fit images or gifs (e.g., kiss, hug, ship) respond with a random gif/image from a preset list.
+
+Embed color default: #2596be.
+
+Embed author/footer/icons should be consistent and professional.
+
+Each command must have a nice embed response, including subcommands.
+
+5. Help command
+
+Interactive help command that lists categories and their commands in embeds.
+
+User can select a category to see commands in that category with descriptions.
+
+Basic .help lists categories + short description text.
+
+6. Whitelist system
+
+Moderation commands and owner commands must be usable only by whitelisted users or users with whitelisted roles.
+
+Whitelist data stored persistently (e.g., JSON or database).
+
+Utility commands (autoreact, backup) accessible to all or configurable.
+
+7. Prefix + Slash commands
+
+Commands must be registered as slash commands on startup.
+
+Commands respond to both prefix and slash invocation.
+
+Use unified command handlers.
+
+8. Instructions
+
+Provide skeleton project code with:
+
+Example commands for each category (including subcommands).
+
+Systems implemented for Adrenalin Support and TempVoice with buttons.
+
+Config example.
+
+Utils helpers for embed and whitelist checks.
+
+Provide instructions on how to extend commands and add new commands.
+
+Extra:
+
+Make the code clean, well-commented, ready for easy maintenance and extension.
