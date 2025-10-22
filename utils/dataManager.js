@@ -70,4 +70,14 @@ export default class DataManager {
     this.cache = {};
     this.save();
   }
+
+  getData() {
+    if (!this.cache) this.load();
+    return this.cache;
+  }
+
+  saveData(data) {
+    this.cache = data;
+    this.save();
+  }
 }

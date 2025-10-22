@@ -2,9 +2,9 @@
 
 ## Overview
 
-This is a comprehensive Discord bot built with discord.js v14+ that provides dual command support (slash commands and prefix commands) with all responses in Serbian language. The bot includes multiple specialized systems including TempVoice channels, Adrenalin support tracking, ticketing, moderation tools, fun commands, and utility features.
+This is a comprehensive, standalone Discord bot built with discord.js v14+ that provides dual command support (slash commands and prefix commands) with all responses in Serbian language. The bot includes 58 commands across 7 categories, 8 event handlers, 8 button interaction handlers, and multiple specialized systems including TempVoice channels, Adrenalin support tracking, ticketing system, moderation tools with whitelist protection, interactive games, and utility features.
 
-The project also includes a web interface built with React, Vite, and shadcn/ui components, though the primary focus is the Discord bot functionality.
+This is a Discord bot ONLY - there is no web dashboard or frontend interface.
 
 ## User Preferences
 
@@ -22,25 +22,40 @@ Preferred communication style: Simple, everyday language.
 - Default prefix is "." (configurable in config.json)
 
 **Modular Command Organization**
-- Commands organized by category folders: `utility/`, `general/`, `fun/`, `moderation/`, `tickets/`, `security/`, `owner/`
+- Commands organized by category folders: `utility/` (8), `general/` (15), `fun/` (10), `moderation/` (12), `tickets/` (9), `security/` (4)
 - Each command is a self-contained module exporting data and execution functions
 - Commands registered in a Collection on bot startup
 - Command categories used for help menus and organization
+- Total: 58 commands implemented
 
 ### Event-Driven Architecture
 
 **Core Event Handlers** (in `events/` folder)
 - `ready.js` - Bot initialization and status setting
-- `interactionCreate.js` - Handles slash commands and button interactions
+- `interactionCreate.js` - Handles slash commands and button interactions (routes to 8 button handlers)
 - `messageCreate.js` - Handles prefix commands
+- `messageDelete.js` - Tracks deleted messages for snipe command
+- `messageUpdate.js` - Tracks edited messages for snipe command
+- `messageReactionAdd.js` - Handles starboard and autoreact features
 - `presenceUpdate.js` - Monitors user status changes for Adrenalin Support system
 - `voiceStateUpdate.js` - Manages TempVoice channel lifecycle
+
+**Button Interaction Handlers** (in `handlers/` folder)
+- `ticketHandler.js` - Creates tickets when users click ticket panel button
+- `giveawayHandler.js` - Handles giveaway entry button clicks
+- `suggestionHandler.js` - Processes upvote/downvote buttons on suggestions
+- `marriageHandler.js` - Handles marriage proposal accept/decline buttons
+- `tictactoeHandler.js` - Game logic for Tic Tac Toe button grid
+- `connectfourHandler.js` - Game logic for Connect Four column buttons
+- `hangmanHandler.js` - Letter selection buttons for Hangman game
+- `2048Handler.js` - Directional control buttons for 2048 puzzle
 
 **Event Processing Flow**
 - Events are automatically loaded from events folder
 - Each event handler receives relevant Discord.js event data
 - Errors are caught and logged with custom logger utility
 - Ephemeral error messages sent to users when command execution fails
+- Button interactions routed to specialized handlers based on customId prefix
 
 ### Specialized Systems
 
@@ -81,27 +96,23 @@ Preferred communication style: Simple, everyday language.
 - Modular loading via DataManager instances
 - Each system manages its own data file
 
-### Web Dashboard Architecture (Secondary Component)
+### Interactive Game Systems
 
-**Frontend Stack**
-- React 18 with TypeScript
-- Vite for build tooling and dev server
-- TanStack Query for data fetching
-- Wouter for routing
-- shadcn/ui component library (Radix UI primitives)
-- Tailwind CSS for styling
+**Game State Management**
+- All games use Map-based in-memory storage for active games
+- Game instances keyed by player IDs or game IDs
+- Automatic cleanup after game completion or timeout
+- Button-based interactions for all game controls
 
-**Backend API**
-- Express.js server (`server/index.ts`)
-- Routes defined in `server/routes.ts`
-- In-memory storage implementation (`server/storage.ts`)
-- Vite dev middleware integration for HMR
-
-**Design System**
-- Custom theme based on shadcn/ui "new-york" style
-- HSL color system with CSS variables
-- Dark mode support via class-based toggling
-- Consistent elevation and border styles
+**Implemented Games**
+- **Tic Tac Toe**: 3x3 grid with emoji symbols (❌⭕), win detection
+- **Connect Four**: 6x7 grid with colored discs (🔴🟡), gravity simulation
+- **Hangman**: Word guessing with letter buttons, Serbian word list
+- **Wordle**: 5-letter word guessing with color feedback (🟩🟨⬛)
+- **2048**: Puzzle game with directional controls, tile merging logic
+- **Rock Paper Scissors**: Simple 1v1 with emoji choices
+- **Ship Calculator**: Compatibility percentage generator
+- **Marriage System**: Proposal with accept/decline buttons, persistent data storage
 
 ### Configuration Management
 
@@ -147,35 +158,39 @@ Preferred communication style: Simple, everyday language.
 - Required Intents: Guilds, Messages, MessageContent, Members, Presences, VoiceStates, Reactions, Bans, Emojis, DirectMessages
 - Partials enabled for: Message, Channel, Reaction, User, GuildMember
 
-### Database (Planned/Optional)
-- **Drizzle ORM** configured with PostgreSQL dialect
-- **@neondatabase/serverless** - Neon database driver
-- Database configuration in `drizzle.config.ts`
-- Schema defined in `shared/schema.ts` (currently has basic user table)
-- Note: Current implementation uses JSON file storage; database integration is configured but not actively used
+## Project Files
 
-### UI Component Libraries
-- **Radix UI** - Headless component primitives (20+ components)
-- **shadcn/ui** - Pre-styled components built on Radix
-- **cmdk** - Command palette component
-- **Lucide React** - Icon library
-- **class-variance-authority** - Component variant management
-- **Tailwind CSS** - Utility-first styling
+**Entry Point**
+- `bot.js` - Main Discord bot initialization and startup
 
-### Utilities
-- **fs-extra** - Enhanced file system operations
-- **date-fns** - Date manipulation and formatting
-- **zod** - Schema validation
-- **react-hook-form** with **@hookform/resolvers** - Form handling
+**Command Categories** (58 total)
+- `commands/utility/` - Help, ping, autoreact, channelstats, starboard, steal, voice, timediff (8)
+- `commands/general/` - Avatar, serverinfo, userinfo, banner, giveaway, invites, leaderboard, messages, profile, rank, reminder, snipe, stats, suggestion, role (15)
+- `commands/fun/` - 8ball, 2048, connectfour, hangman, hug, kiss, marriage, rps, ship, tictactoe, wordle (10 + 1 missing)
+- `commands/moderation/` - Ban, history, kick, nuke, purge, role, slowmode, tempban, temprole, timeout, warn, warnlist (12)
+- `commands/tickets/` - Tadd, tblacklist, tclose, tpanel, tpriority, tremove, trename, tstats, ttransfer (9)
+- `commands/security/` - Config, setthreshold, snapshotassets, whitelist (4)
 
-### Development Tools
-- **TypeScript** - Type safety for web components
-- **Vite** - Frontend build tool and dev server
-- **tsx** - TypeScript execution for Node.js
-- **esbuild** - JavaScript bundler for production
-- **Replit plugins** - Development environment enhancements
+**Event Handlers** (8 total)
+- `events/ready.js`, `events/interactionCreate.js`, `events/messageCreate.js`
+- `events/messageDelete.js`, `events/messageUpdate.js`, `events/messageReactionAdd.js`
+- `events/presenceUpdate.js`, `events/voiceStateUpdate.js`
 
-### Session Management (Web)
-- **express-session** - Session middleware
-- **connect-pg-simple** - PostgreSQL session store
-- Cookie-based authentication with secure settings
+**Button Handlers** (8 total)
+- `handlers/ticketHandler.js`, `handlers/giveawayHandler.js`, `handlers/suggestionHandler.js`
+- `handlers/marriageHandler.js`, `handlers/tictactoeHandler.js`, `handlers/connectfourHandler.js`
+- `handlers/hangmanHandler.js`, `handlers/2048Handler.js`
+
+**Systems**
+- `systems/tempVoice.js` - Temporary voice channel management
+- `systems/adrenalinSupport.js` - Auto-role assignment based on status
+
+**Utilities**
+- `utils/embedBuilder.js` - Embed creation with color theming
+- `utils/dataManager.js` - JSON file operations with caching
+- `utils/logger.js` - Colored console logging
+- `utils/whitelist.js` - Permission system for mod commands
+
+**Data Storage**
+- `data/` - JSON files for persistent storage (whitelist, tickets, marriages, warnings, etc.)
+- `config.json` - Bot configuration (token, IDs, colors, emojis)
