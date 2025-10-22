@@ -1,5 +1,13 @@
 import { logger } from '../utils/logger.js';
 import { handleTempVoiceButton } from '../systems/tempVoice.js';
+import { handleTicketButton } from '../handlers/ticketHandler.js';
+import { handleGiveawayButton } from '../handlers/giveawayHandler.js';
+import { handleSuggestionButton } from '../handlers/suggestionHandler.js';
+import { handleMarriageButton } from '../handlers/marriageHandler.js';
+import { handleTicTacToeButton } from '../handlers/tictactoeHandler.js';
+import { handleConnectFourButton } from '../handlers/connectfourHandler.js';
+import { handleHangmanButton } from '../handlers/hangmanHandler.js';
+import { handle2048Button } from '../handlers/2048Handler.js';
 
 export default {
   name: 'interactionCreate',
@@ -36,8 +44,36 @@ export default {
     }
     
     else if (interaction.isButton()) {
-      if (interaction.customId.startsWith('tempvoice_')) {
-        await handleTempVoiceButton(interaction);
+      try {
+        if (interaction.customId.startsWith('tempvoice_')) {
+          await handleTempVoiceButton(interaction);
+        }
+        else if (interaction.customId === 'ticket_open') {
+          await handleTicketButton(interaction);
+        }
+        else if (interaction.customId === 'giveaway_enter') {
+          await handleGiveawayButton(interaction);
+        }
+        else if (interaction.customId.startsWith('suggestion_')) {
+          await handleSuggestionButton(interaction);
+        }
+        else if (interaction.customId.startsWith('marriage_')) {
+          await handleMarriageButton(interaction);
+        }
+        else if (interaction.customId.startsWith('tictactoe_')) {
+          await handleTicTacToeButton(interaction);
+        }
+        else if (interaction.customId.startsWith('c4_')) {
+          await handleConnectFourButton(interaction);
+        }
+        else if (interaction.customId.startsWith('hangman_')) {
+          await handleHangmanButton(interaction);
+        }
+        else if (interaction.customId.startsWith('2048_')) {
+          await handle2048Button(interaction);
+        }
+      } catch (error) {
+        logger.error('Greška pri obradi button interakcije:', error);
       }
     }
     
